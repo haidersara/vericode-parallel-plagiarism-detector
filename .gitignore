@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# C++ build files
+*.o
+*.obj
+*.exe
+*.out
+build/
+bin/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python packaging
+dist/
+*.egg-info/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Temporary files
+*.tmp
+*.log
+
+# Generated reports (keep directory placeholders)
+results/*
+
+# Local environment files
+.env
+.env.*
+
+# Keep folder structure
+!results/.gitkeep
