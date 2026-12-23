@@ -1,7 +1,5 @@
 
-# Beaconhouse National University
 
-13 Km Niazbeg Raiwind Road, Beacon House Society, Lahore, Pakistan
 
 # VeriCode
 ## Parallel Plagiarism Detection System
