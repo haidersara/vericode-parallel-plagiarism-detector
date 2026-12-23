@@ -1,25 +1,21 @@
+
 # VERICODE – INDIVIDUAL WORK PLAN
 
 ## Member 4: Khadijah
 
 **Assigned Module:** Streamlit Dashboard and System Validation
 
-**Project:** Parallel Plagiarism Detection System
-
 **Primary Responsibility:** Develop the user interface and validate the complete system.
-
----
 
 ## 1. Module Objective
 
 Develop an interactive Streamlit dashboard that allows users to view similarity results, inspect matching code sections, filter results and export reports.
 
-Also validate that the different execution modes produce consistent similarity scores.
+Validate that the different execution modes produce consistent similarity scores.
 
 ## 2. Assigned Tasks
 
 ### Phase A – Dashboard Setup
-
 - Set up the Streamlit environment.
 - Create the main dashboard.
 - Design a clean and understandable layout.
@@ -27,18 +23,15 @@ Also validate that the different execution modes produce consistent similarity s
 - Create a section for selecting input submissions.
 
 ### Phase B – Input and Execution Interface
-
 - Allow users to select or upload C++ submissions.
 - Validate uploaded files.
 - Add execution mode selection.
 - Support sequential, OpenMP, MPI and hybrid modes as they become available.
 - Display useful error messages.
 - Display processing status.
-
-Do not present an execution mode as available until it is integrated and tested.
+- Do not present an execution mode as available until it is integrated and tested.
 
 ### Phase C – Results Visualization
-
 - Display compared submission pairs.
 - Display similarity percentages.
 - Rank results by similarity.
@@ -47,34 +40,33 @@ Do not present an execution mode as available until it is integrated and tested.
 - Add filters for results.
 
 ### Phase D – Code Comparison
-
 - Display two source files side by side.
 - Highlight matching code sections.
-- Use original line mappings provided by the preprocessing module.
+- Use original line mappings provided by Ramsha.
+- Use matching five-gram information provided by Sara.
 - Show relevant submission identifiers.
 
 ### Phase E – Report Export
-
 - Implement CSV export.
 - Include submission identifiers and similarity scores.
 - Include intersection and union counts.
-- Make the report understandable and properly labeled.
+- Include relevant review flags where applicable.
+- Ensure exported reports are understandable.
 
 ### Phase F – System Validation
-
 - Compare sequential, OpenMP, MPI and hybrid outputs.
 - Check whether scores match.
 - Check that all expected comparison pairs are present.
-- Test the dashboard with small and larger datasets.
-- Record usability issues.
+- Test small and larger datasets.
+- Record usability and integration issues.
 
 ### Phase G – Performance Visualization
-
-- Collect execution-time measurements.
-- Display execution time comparisons.
+- Collect actual execution-time measurements.
+- Display execution-time comparisons.
 - Visualize speedup.
 - Visualize parallel efficiency.
-- Clearly identify the number of threads and processes used.
+- Identify the number of threads and processes used.
+- Distinguish comparison-stage time from end-to-end time.
 
 ## 3. Files to Create
 
@@ -97,9 +89,10 @@ docs/
 3. Execution mode selection.
 4. Similarity results.
 5. Ranked comparison table.
-6. Side-by-side code viewer.
-7. Performance charts.
-8. CSV download.
+6. Threshold filtering.
+7. Side-by-side code viewer.
+8. Performance charts.
+9. CSV download.
 
 ## 5. Testing Requirements
 
@@ -118,7 +111,7 @@ docs/
 ## 6. GitHub Working Procedure
 
 1. Clone the repository.
-2. Create branch `feature/streamlit-dashboard`.
+2. Create branch feature/streamlit-dashboard.
 3. Develop the dashboard.
 4. Use synthetic C++ files for initial testing.
 5. Integrate with the scoring engine.
@@ -126,7 +119,7 @@ docs/
 7. Commit and push changes.
 8. Open a pull request.
 
-Example commits:
+Suggested commits:
 
 ```text
 Create Streamlit dashboard
@@ -136,22 +129,23 @@ Implement threshold filtering
 Add code comparison view
 Implement CSV export
 Add performance charts
+Validate execution modes
 ```
 
 ## 7. Coordination With Other Members
 
 - Ramsha: Receive file paths and original line mappings.
-- Sara: Receive the common similarity result format.
+- Sara: Receive the common similarity result format and matching five-gram information.
 - Ismail: Receive MPI and hybrid execution results through the shared interface.
 
 ## 8. Completion Criteria
 
 - Dashboard runs successfully.
-- Similarity results are displayed correctly.
+- Similarity results display correctly.
 - Code comparison works.
 - CSV reports can be exported.
 - Performance visualizations use actual measurements.
-- All available execution modes are validated.
+- Available execution modes are validated.
 - Documentation and tests are completed.
 
 ## 9. Daily Progress Report
@@ -173,4 +167,4 @@ Add performance charts
 - Dashboard tests.
 - Validation documentation.
 - GitHub commits and pull request.
-- Short explanation for the final presentation.
+- Short explanation for final presentation.
