@@ -1,34 +1,31 @@
+
 # VERICODE – INDIVIDUAL WORK PLAN
 
 ## Member 2: Ramsha
 
 **Assigned Module:** Python Preprocessing and Tokenization
 
-**Project:** Parallel Plagiarism Detection System
-
 **Primary Responsibility:** Prepare C++ source submissions for accurate similarity comparison.
-
----
 
 ## 1. Module Objective
 
 Develop a Python preprocessing pipeline that reads C++ submissions, extracts meaningful tokens, normalizes identifiers and generates token five-grams.
 
-The preprocessing output must be consistent for all execution modes.
+The same prepared data must be used by sequential, OpenMP, MPI and hybrid execution modes.
 
 ## 2. Assigned Tasks
 
-### Phase A – File Handling
-
-- Learn Python file handling.
-- Read C++ source files from the input directory.
-- Handle multiple submissions.
+### Phase A – File Handling and Validation
+- Read multiple C++ source files.
 - Validate file extensions.
+- Assign unique submission IDs.
 - Handle empty and unreadable files.
-- Assign unique identifiers to submissions.
+- Enforce the proposed 1 MB maximum file size.
+- Display a warning for files above 100 KB.
+- Enforce the proposed maximum of 500 files per run.
+- Record validation status and errors.
 
 ### Phase B – Tokenization
-
 - Install and use Pygments.
 - Use the C++ lexer.
 - Extract meaningful programming tokens.
@@ -37,31 +34,29 @@ The preprocessing output must be consistent for all execution modes.
 - Preserve original source line information.
 
 ### Phase C – Normalization
-
-- Normalize identifiers according to the agreed algorithm.
-- Replace variable names consistently.
-- Replace function and other identifiers consistently where appropriate.
+- Normalize identifiers consistently.
 - Preserve keywords and operators.
-- Preserve literals according to the agreed normalization policy.
-- Avoid modifying the logical structure of code.
-
-Document the exact normalization policy so every test uses the same rules.
+- Define and document literal normalization.
+- Apply identical normalization rules to all submissions.
+- Avoid changing the logical structure of code.
 
 ### Phase D – Five-Gram Generation
-
 - Generate consecutive groups of five tokens.
+- Preserve token order.
 - Handle files containing fewer than five tokens.
-- Store token groups in a consistent representation.
-- Retain information needed for highlighting matching code sections.
+- Retain original source line mappings.
+- Use a consistent output format.
+- Flag files with fewer than five tokens for manual review.
 
 ### Phase E – Testing
-
-- Test files with different formatting.
-- Test files with different variable names.
-- Test files with comments.
-- Test empty files.
-- Test invalid files.
-- Verify that identical normalized code generates identical token sequences.
+- Test different C++ files.
+- Test different formatting.
+- Test comments and whitespace.
+- Test different variable names.
+- Test empty and invalid files.
+- Verify identifier normalization.
+- Verify five-gram generation.
+- Verify original line mappings.
 
 ## 3. Files to Create
 
@@ -80,45 +75,44 @@ docs/
 
 ## 4. Expected Output
 
-The preprocessing module should provide:
-
 - Submission ID.
 - Original file path.
 - Ordered normalized tokens.
 - Token five-grams.
-- Original line mapping.
+- Original line mappings.
+- Validation status and review flags.
 
-Use a documented data format, such as JSON or a shared Python data structure.
-
-Coordinate the final interface with Sara and Ismail.
+Coordinate the output format with Sara, Ismail and Khadijah.
 
 ## 5. Testing Requirements
 
 - [ ] Multiple C++ files can be read.
+- [ ] File extensions are validated.
+- [ ] File size limits are handled.
+- [ ] Empty files are handled.
 - [ ] Comments are excluded.
-- [ ] Unnecessary whitespace does not affect tokens.
+- [ ] Unnecessary whitespace is ignored.
 - [ ] Identifier normalization works.
+- [ ] Keywords and operators are preserved.
 - [ ] Token order is preserved.
 - [ ] Five-grams are generated correctly.
-- [ ] Short files are handled.
+- [ ] Short files are flagged for manual review.
 - [ ] Original line mappings are preserved.
-- [ ] Invalid files are handled safely.
 
 ## 6. GitHub Working Procedure
 
-1. Clone the main repository.
-2. Create branch `feature/preprocessing`.
-3. Implement the assigned Python modules.
+1. Clone the repository.
+2. Create branch feature/preprocessing.
+3. Implement the Python modules.
 4. Add automated tests.
-5. Commit changes regularly.
-6. Push the branch.
+5. Document normalization rules.
+6. Commit and push changes.
 7. Open a pull request.
-8. Explain the output format to the team.
 
-Example commits:
+Suggested commits:
 
 ```text
-Implement C++ file reading
+Implement C++ file reading and validation
 Add Pygments tokenization
 Implement identifier normalization
 Generate token five-grams
@@ -127,24 +121,25 @@ Add preprocessing tests
 
 ## 7. Coordination With Other Members
 
-- Ismail: Provide prepared data in a format suitable for MPI processing.
-- Sara: Agree on the token and five-gram representation used by the scoring engine.
-- Khadijah: Preserve source paths and line mappings required by the dashboard.
+- Ismail: Provide prepared data for MPI processing.
+- Sara: Agree on the five-gram representation.
+- Khadijah: Preserve original paths and line mappings for code highlighting.
 
 ## 8. Completion Criteria
 
 - Multiple C++ files can be processed.
 - Normalization works consistently.
 - Five-grams are generated correctly.
+- Short files are flagged.
 - Original line information is available.
-- Automated tests pass.
-- The module is integrated into the main repository.
+- Tests pass.
+- Data is compatible with all execution modes.
 
 ## 9. Daily Progress Report
 
 | Day | Work Completed | Status |
 |---|---|---|
-| Day 1 | File reading setup | Pending |
+| Day 1 | File reading and validation | Pending |
 | Day 2 | Tokenization | Pending |
 | Day 3 | Normalization | Pending |
 | Day 4 | Five-gram generation | Pending |
@@ -155,6 +150,6 @@ Add preprocessing tests
 - Python preprocessing modules.
 - Automated tests.
 - Sample preprocessing outputs.
-- Documentation of normalization.
+- Normalization documentation.
 - GitHub commits and pull request.
-- Short explanation for the final presentation.
+- Short explanation for final presentation.
