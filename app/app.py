@@ -3,6 +3,7 @@ import pandas as pd
 
 from components.results import display_results
 from components.code_viewer import display_code_comparison
+from components.report_export import display_reports
 from components.input_handler import validate_files, calculate_pairs
 
 
@@ -222,4 +223,4 @@ elif page == "Performance Analysis":
 elif page == "Reports":
     st.title("Reports")
     st.write("Export similarity analysis results in CSV format.")
-    st.info("Run a comparison before exporting reports.")
+    display_reports(st.session_state.submissions, st.session_state.results)
