@@ -4,6 +4,7 @@ import pandas as pd
 from components.results import display_results
 from components.code_viewer import display_code_comparison
 from components.report_export import display_reports
+from components.performance import display_performance
 from components.input_handler import validate_files, calculate_pairs
 
 
@@ -20,6 +21,8 @@ if "submissions" not in st.session_state:
     st.session_state.submissions = []
 if "results" not in st.session_state:
     st.session_state.results = []
+if "performance_measurements" not in st.session_state:
+    st.session_state.performance_measurements = []
 
 # Sidebar
 with st.sidebar:
@@ -120,6 +123,7 @@ elif page == "Submission Analysis":
         # Remove outdated results when submissions change.
         if valid_files != st.session_state.submissions:
             st.session_state.results = []
+            st.session_state.performance_measurements = []
         st.session_state.submissions = valid_files
         for error in errors:
             st.error(error)
@@ -131,6 +135,7 @@ elif page == "Submission Analysis":
             if st.button("Clear saved submissions"):
                 st.session_state.submissions = []
                 st.session_state.results = []
+                st.session_state.performance_measurements = []
                 st.rerun()
 
     if valid_files:
@@ -209,11 +214,7 @@ elif page == "Code Comparison":
 elif page == "Performance Analysis":
     st.title("Performance Analysis")
     st.write("Evaluate the performance of sequential and parallel execution modes.")
-    col1, col2, col3 = st.columns(3)
-    col1.metric("Execution Time", "N/A")
-    col2.metric("Speedup", "N/A")
-    col3.metric("Parallel Efficiency", "N/A")
-    st.info("Actual execution measurements are not available yet.")
+    display_performance(st.session_state.performance_measurements)
 
 
 # ==================================================
