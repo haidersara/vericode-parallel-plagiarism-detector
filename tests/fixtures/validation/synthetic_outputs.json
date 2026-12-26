@@ -1,0 +1,138 @@
+{
+  "description": "Synthetic validation fixture only; not executed by any engine.",
+  "submission_ids": [
+    "S001",
+    "S002",
+    "S003"
+  ],
+  "reference_five_grams": {
+    "S001": [
+      [
+        "int",
+        "IDENTIFIER",
+        "=",
+        "NUMBER",
+        ";"
+      ],
+      [
+        "return",
+        "NUMBER",
+        ";",
+        "}",
+        ";"
+      ]
+    ],
+    "S002": [
+      [
+        "int",
+        "IDENTIFIER",
+        "=",
+        "NUMBER",
+        ";"
+      ]
+    ],
+    "S003": [
+      [
+        "for",
+        "(",
+        "int",
+        "IDENTIFIER",
+        "="
+      ]
+    ]
+  },
+  "modes": {
+    "sequential": [
+      {
+        "submission_a": "S001",
+        "submission_b": "S002",
+        "intersection_count": 1,
+        "union_count": 2,
+        "similarity": 50
+      },
+      {
+        "submission_a": "S001",
+        "submission_b": "S003",
+        "intersection_count": 0,
+        "union_count": 3,
+        "similarity": 0
+      },
+      {
+        "submission_a": "S002",
+        "submission_b": "S003",
+        "intersection_count": 0,
+        "union_count": 2,
+        "similarity": 0
+      }
+    ],
+    "openmp": [
+      {
+        "submission_a": "S001",
+        "submission_b": "S002",
+        "intersection_count": 1,
+        "union_count": 2,
+        "similarity": 50
+      },
+      {
+        "submission_a": "S001",
+        "submission_b": "S003",
+        "intersection_count": 0,
+        "union_count": 3,
+        "similarity": 0
+      },
+      {
+        "submission_a": "S002",
+        "submission_b": "S003",
+        "intersection_count": 0,
+        "union_count": 2,
+        "similarity": 0
+      }
+    ],
+    "mpi": [
+      {
+        "submission_a": "S001",
+        "submission_b": "S002",
+        "intersection_count": 1,
+        "union_count": 2,
+        "similarity": 50
+      },
+      {
+        "submission_a": "S001",
+        "submission_b": "S003",
+        "intersection_count": 0,
+        "union_count": 3,
+        "similarity": 0
+      },
+      {
+        "submission_a": "S002",
+        "submission_b": "S003",
+        "intersection_count": 0,
+        "union_count": 2,
+        "similarity": 0
+      }
+    ],
+    "hybrid": [
+      {
+        "submission_a": "S001",
+        "submission_b": "S002",
+        "intersection_count": 1,
+        "union_count": 2,
+        "similarity": 50
+      },
+      {
+        "submission_a": "S001",
+        "submission_b": "S003",
+        "intersection_count": 0,
+        "union_count": 3,
+        "similarity": 0
+      },
+      {
+        "submission_a": "S002",
+        "submission_b": "S003",
+        "intersection_count": 0,
+        "union_count": 2,
+        "similarity": 0
+      }
+    ]
+  }
+}
