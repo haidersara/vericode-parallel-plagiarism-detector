@@ -2,10 +2,13 @@
 import streamlit as st
 import pandas as pd
 
+from components.results import display_results
 from components.input_handler import (
     validate_files,
     calculate_pairs
 )
+
+
 # Page configuration
 st.set_page_config(
     page_title="VeriCode",
@@ -13,8 +16,15 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+
+# Initialize session state
 if "submissions" not in st.session_state:
     st.session_state.submissions = []
+
+if "results" not in st.session_state:
+    st.session_state.results = []
+
 
 # Sidebar
 with st.sidebar:
@@ -28,6 +38,7 @@ with st.sidebar:
         [
             "Overview",
             "Submission Analysis",
+            "Similarity Results",
             "Code Comparison",
             "Performance Analysis",
             "Reports"
@@ -46,7 +57,10 @@ with st.sidebar:
     st.caption("VeriCode | PDC Project")
 
 
-# Overview page
+# ==================================================
+# OVERVIEW PAGE
+# ==================================================
+
 if page == "Overview":
 
     st.title("VeriCode")
@@ -67,9 +81,31 @@ if page == "Overview":
 
     total = len(st.session_state.submissions)
 
+    comparable_results = [
+        result
+        for result in st.session_state.results
+        if result["union_count"] > 0
+    ]
+
+    highest_similarity = max(
+        (result["similarity"] for result in comparable_results),
+        default=None
+    )
+
     col1.metric("Submissions", total)
-    col2.metric("Possible Comparisons", calculate_pairs(total))
-    col3.metric("Highest Similarity", "N/A")
+
+    col2.metric(
+        "Possible Comparisons",
+        calculate_pairs(total)
+    )
+
+    col3.metric(
+        "Highest Similarity",
+        f"{highest_similarity:.2f}%"
+        if highest_similarity is not None
+        else "N/A"
+    )
+
     col4.metric("Execution Time", "N/A")
 
     st.divider()
@@ -100,6 +136,9 @@ if page == "Overview":
     )
 
 
+# ==================================================
+# SUBMISSION ANALYSIS PAGE
+# ==================================================
 
 elif page == "Submission Analysis":
 
@@ -119,7 +158,12 @@ elif page == "Submission Analysis":
     )
 
     if uploaded_files:
+
         valid_files, errors = validate_files(uploaded_files)
+
+        # Remove outdated results when submissions change
+        if valid_files != st.session_state.submissions:
+            st.session_state.results = []
 
         st.session_state.submissions = valid_files
 
@@ -130,12 +174,16 @@ elif page == "Submission Analysis":
             st.success(
                 f"{len(valid_files)} valid submission(s)."
             )
+
     else:
+
         valid_files = st.session_state.submissions
 
         if valid_files:
+
             if st.button("Clear saved submissions"):
                 st.session_state.submissions = []
+                st.session_state.results = []
                 st.rerun()
 
     if valid_files:
@@ -147,6 +195,7 @@ elif page == "Submission Analysis":
 
         col1.metric("Valid Submissions", total_files)
         col2.metric("Comparison Pairs", total_pairs)
+
         col3.metric(
             "Total Size",
             f"{sum(f['size'] for f in valid_files) / 1024:.2f} KB"
@@ -174,20 +223,25 @@ elif page == "Submission Analysis":
         selected_file = st.selectbox(
             "Select a submission",
             options=[
-                file["filename"] for file in valid_files
+                file["filename"]
+                for file in valid_files
             ]
         )
 
         for file in valid_files:
+
             if file["filename"] == selected_file:
+
                 st.code(
                     file["source"],
                     language="cpp",
                     line_numbers=True
                 )
+
                 break
 
         if total_files < 2:
+
             st.warning(
                 "At least two valid submissions are required."
             )
@@ -216,7 +270,25 @@ elif page == "Submission Analysis":
     st.info(
         "Execution engines are pending integration."
     )
-# Code Comparison page
+
+# ==================================================
+# SIMILARITY RESULTS PAGE
+# ==================================================
+
+elif page == "Similarity Results":
+
+    st.title("Similarity Analysis")
+
+    st.write(
+        "View ranked similarity scores, matching five-gram "
+        "counts and filter submission comparisons."
+    )
+
+    display_results(st.session_state.results)
+# ==================================================
+# CODE COMPARISON PAGE
+# ==================================================
+
 elif page == "Code Comparison":
 
     st.title("Code Comparison")
@@ -226,13 +298,21 @@ elif page == "Code Comparison":
         "side by side."
     )
 
-    st.info("No comparison results available yet.")
+    st.info(
+        "No comparison results available yet."
+    )
+# ==================================================
+# PERFORMANCE ANALYSIS PAGE
+# ==================================================
 
-
-# Performance Analysis page
 elif page == "Performance Analysis":
 
     st.title("Performance Analysis")
+
+    st.write(
+        "Evaluate the performance of sequential and "
+        "parallel execution modes."
+    )
 
     col1, col2, col3 = st.columns(3)
 
@@ -240,10 +320,15 @@ elif page == "Performance Analysis":
     col2.metric("Speedup", "N/A")
     col3.metric("Parallel Efficiency", "N/A")
 
-    st.info("Actual execution measurements are not available yet.")
+    st.info(
+        "Actual execution measurements are not available yet."
+    )
 
 
-# Reports page
+# ==================================================
+# REPORTS PAGE
+# ==================================================
+
 elif page == "Reports":
 
     st.title("Reports")
@@ -252,4 +337,6 @@ elif page == "Reports":
         "Export similarity analysis results in CSV format."
     )
 
-    st.info("Run a comparison before exporting reports.")
+    st.info(
+        "Run a comparison before exporting reports."
+    )
