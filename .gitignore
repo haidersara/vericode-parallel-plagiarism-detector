@@ -43,3 +43,8 @@ results/*
 
 # Keep folder structure
 !results/.gitkeep
+
+# Local compiled test and benchmark executables
+/benchmark
+/test_comparison
+/test_openmp
