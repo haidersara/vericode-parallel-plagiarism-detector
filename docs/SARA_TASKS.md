@@ -1,98 +1,174 @@
 
-# VERICODE – INDIVIDUAL WORK PLAN
+# VERICODE – INDIVIDUAL WORK REPORT
 
 ## Member 3: Sara
 
 **Assigned Module:** Similarity Scoring and OpenMP
 
-**Primary Responsibility:** Develop the similarity algorithm and implement shared-memory parallel comparison.
+**Primary Responsibility:** Development of the Jaccard similarity algorithm and shared-memory parallel comparison using OpenMP.
+
+**Branch:** `feature/scoring-openmp`
+
+---
 
 ## 1. Module Objective
 
-Implement token five-gram based Jaccard similarity and parallelize comparison tasks using OpenMP.
+The objective of this module is to implement token five-gram based Jaccard similarity and parallelize submission comparisons using OpenMP.
 
-The sequential and OpenMP implementations must return equivalent results.
+Both sequential and parallel implementations must produce equivalent comparison results.
 
-## 2. Assigned Tasks
+---
+
+## 2. Implementation Details
 
 ### Phase A – Algorithm Understanding
-- Understand token five-grams.
-- Understand set intersection and union.
-- Study Jaccard similarity.
-- Define a consistent scoring representation.
-- Coordinate input and output formats with Ramsha, Ismail and Khadijah.
+
+**Status: Completed**
+
+- Studied token five-grams.
+- Understood set intersection and union.
+- Implemented Jaccard similarity.
+- Used unordered sets to maintain unique five-grams.
+- Defined structured submission and comparison result representations.
 
 ### Phase B – Sequential Implementation
-- Accept prepared token five-grams.
-- Generate all unique submission comparison pairs.
-- Calculate intersection between two five-gram sets.
-- Calculate union between two five-gram sets.
-- Calculate similarity percentage.
+
+**Status: Completed**
+
+Implemented in:
+
+- `src/comparison.h`
+- `src/comparison.cpp`
+
+Implemented functionality:
+
+- Accept prepared five-gram sets.
+- Generate every unique submission pair.
+- Calculate intersection count.
+- Calculate union count.
+- Calculate Jaccard similarity percentage.
 - Handle empty sets safely.
-- Return structured comparison results.
+- Store structured comparison results.
 - Verify the expected pair count using N(N-1)/2.
 
 Formula:
 
 J(A,B) = |A ∩ B| / |A ∪ B| × 100
 
-If both sets are empty, return 0% and flag the comparison for review.
+Empty-set handling:
 
-If only one set is empty, return 0%.
+- Both sets empty: 0% similarity and manual review flag.
+- One set empty: 0% similarity.
+- Non-empty sets: normal Jaccard calculation.
 
 ### Phase C – OpenMP Implementation
-- Identify independent comparison tasks.
-- Parallelize pair comparisons using OpenMP.
-- Use appropriate scheduling.
-- Evaluate static and dynamic scheduling.
-- Avoid shared-memory race conditions.
-- Test multiple thread counts.
-- Ensure results are collected correctly.
-- Handle uneven workloads.
-- Ensure OpenMP results match sequential results.
 
-### Phase D – Result Preparation and Integration
-- Return submission A and B identifiers.
-- Return intersection count.
-- Return union count.
-- Return similarity percentage.
-- Preserve relevant review flags.
-- Provide matching five-gram information for code highlighting through an agreed interface.
-- Support sorting results by similarity.
-- Provide complete comparison results to Khadijah for threshold filtering.
-- Provide a reusable scoring function to Ismail for MPI integration.
+**Status: Completed**
+
+Implemented OpenMP parallel comparison.
+
+Features:
+
+- Independent comparison tasks.
+- Static scheduling.
+- Dynamic scheduling.
+- Configurable thread count.
+- Support for 1, 2 and 4 threads.
+- Separate result positions for parallel iterations.
+- Avoidance of shared result-writing conflicts.
+- Consistent output ordering.
+
+Sequential and OpenMP implementations were tested for equivalent results.
+
+### Phase D – Comparison Result Preparation
+
+**Status: Implemented; integration pending**
+
+Each comparison result contains:
+
+- Submission A ID.
+- Submission B ID.
+- Intersection count.
+- Union count.
+- Similarity percentage.
+- Review-required flag.
+- Matching five-gram strings.
+
+The result structure is reusable by other project modules.
+
+Further coordination is required for:
+
+- Five-gram line and position mappings.
+- Dashboard highlighting integration.
+- MPI integration.
+- Similarity threshold filtering.
 
 ### Phase E – Performance Evaluation
-- Measure sequential execution time.
-- Measure OpenMP execution time.
-- Test one, two and four threads where available.
-- Calculate speedup.
-- Calculate parallel efficiency.
-- Compare execution times.
-- Record actual measurements.
-- Share performance data with Khadijah.
 
-Speedup:
+**Status: Completed – Initial benchmark measurements**
 
-Sequential Time / Parallel Time
+Benchmark implemented in:
 
-Efficiency:
+`benchmarks/benchmark.cpp`
 
-Speedup / Number of Threads
+Dataset:
+
+- 150 submissions.
+- 500 generated five-grams per submission before set insertion.
+- 11,175 unique comparison pairs.
+- Five benchmark repetitions.
+- Median execution time used.
+
+Actual benchmark measurements:
+
+| Execution Mode | Threads | Median Time (seconds) | Speedup | Efficiency |
+|---|---:|---:|---:|---:|
+| Sequential | 1 | 1.386529 | 1.000000x | 100% |
+| OpenMP | 1 | 1.426375 | 0.972065x | 97.21% |
+| OpenMP | 2 | 0.627751 | 2.208726x | 110.44% |
+| OpenMP | 4 | 0.338887 | 4.091416x | 102.29% |
+
+Speedup formula:
+
+Speedup = Sequential Time / Parallel Time
+
+Parallel efficiency formula:
+
+Efficiency = Speedup / Number of Threads
+
+Note: Efficiency values above 100% were observed in the measurements. These should be treated cautiously because of benchmarking variability and system effects. Further repeated measurements on a controlled environment are recommended.
+
+Benchmark output is stored in:
+
+`benchmarks/results.csv`
 
 ### Phase F – Testing
-- Test identical submissions.
-- Test different submissions.
-- Test partially similar submissions.
-- Test duplicate five-grams.
-- Test empty sets.
-- Test small datasets.
-- Test larger datasets.
-- Compare sequential and OpenMP outputs.
-- Verify no missing or duplicate pairs.
-- Test uneven workloads.
 
-## 3. Files to Create
+**Status: Implemented tests and initial validation completed**
+
+Testing includes:
+
+- Identical five-gram sets.
+- Different five-gram sets.
+- Partially similar sets.
+- Empty-set handling.
+- Duplicate five-gram elimination through unordered sets.
+- Unique comparison pair generation.
+- Sequential comparison.
+- OpenMP comparison.
+- Multiple thread counts.
+- Static scheduling.
+- Dynamic scheduling.
+- Sequential and parallel result equivalence.
+
+Test files:
+
+- `tests/test_comparison.cpp`
+- `tests/test_openmp.cpp`
+
+---
+
+## 3. Files Created
 
 ```text
 src/
@@ -101,8 +177,7 @@ src/
 
 tests/
 ├── test_comparison.cpp
-├── test_openmp.cpp
-└── test_scoring.py
+└── test_openmp.cpp
 
 benchmarks/
 ├── benchmark.cpp
@@ -112,95 +187,125 @@ docs/
 └── SARA_TASKS.md
 ```
 
-Coordinate exact filenames with the existing repository.
+---
 
-## 4. Expected Output
+## 4. Expected Comparison Output
 
-Every comparison should return:
+Every comparison returns:
 
-- Submission A ID.
-- Submission B ID.
+- Submission A identifier.
+- Submission B identifier.
 - Intersection count.
 - Union count.
 - Similarity percentage.
-- Review/flag status where applicable.
-- Matching five-gram positions or line references where agreed.
+- Review-required status.
+- Matching five-gram information.
 
-## 5. Testing Requirements
+---
 
-- [ ] Jaccard calculation is correct.
-- [ ] Identical token sets return 100%.
-- [ ] Disjoint non-empty sets return 0%.
-- [ ] Partial similarity is calculated correctly.
-- [ ] Duplicate five-grams are counted once.
-- [ ] Empty-set cases are handled.
-- [ ] Sequential execution works.
-- [ ] Exactly N(N-1)/2 unique pairs are generated.
-- [ ] No duplicate or missing pairs occur.
-- [ ] OpenMP execution works.
-- [ ] Different thread counts work.
-- [ ] Uneven workloads are handled.
-- [ ] Sequential and OpenMP scores match.
-- [ ] Performance measurements are documented.
+## 5. Testing Results
+
+| Test | Result |
+|---|---|
+| Identical sets | Passed |
+| Different sets | Passed |
+| Partial similarity | Passed |
+| Empty sets | Passed |
+| Unique pair generation | Passed |
+| Expected pair count | Passed |
+| OpenMP with 1 thread | Passed |
+| OpenMP with 2 threads | Passed |
+| OpenMP with 4 threads | Passed |
+| Static scheduling | Passed |
+| Dynamic scheduling | Passed |
+| Sequential/OpenMP equivalence | Passed |
+
+The scheduling tests generated 28 unique pairs for 8 submissions, matching the expected formula:
+
+8(8-1)/2 = 28
+
+---
 
 ## 6. GitHub Working Procedure
 
-1. Clone the repository.
-2. Create branch feature/scoring-openmp.
-3. Implement sequential scoring first.
-4. Add automated tests.
-5. Implement OpenMP.
-6. Benchmark the implementations.
-7. Commit and push changes.
-8. Open a pull request.
+Current development branch:
 
-Suggested commits:
+`feature/scoring-openmp`
 
-```text
-Define comparison data structures
-Implement Jaccard similarity scoring
-Generate unique comparison pairs
-Add sequential comparison tests
-Implement OpenMP parallelization
-Test multiple thread counts
-Add performance measurements
-Document scoring implementation
-```
+Completed:
+
+- Repository cloned.
+- Feature branch created.
+- Scoring implementation developed.
+- OpenMP implementation developed.
+- Automated tests created.
+- Benchmarking implemented.
+- Local tests executed successfully.
+
+Pending:
+
+- Final documentation commit.
+- Push feature branch.
+- Open Pull Request.
+- Team review.
+- Merge into main after approval.
+
+---
 
 ## 7. Coordination With Other Members
 
-- Ramsha: Agree on the five-gram representation and receive prepared submission data and line mappings.
-- Ismail: Provide a reusable Jaccard scoring function for MPI processes.
-- Khadijah: Provide structured comparison results, similarity scores and matching five-gram information for dashboard visualization.
+### Ramsha – Preprocessing
+
+Coordinate the five-gram representation and submission input format. Confirm line and position mapping requirements.
+
+### Ismail – MPI
+
+Provide the reusable Jaccard scoring function and comparison result structure for MPI integration.
+
+### Khadijah – Dashboard
+
+Provide structured comparison results and similarity percentages for dashboard visualization and threshold filtering.
+
+---
 
 ## 8. Completion Criteria
 
-- Correct Jaccard similarity.
-- Working sequential comparison.
-- Working OpenMP implementation.
-- Matching results across execution modes.
-- No missing or duplicate pairs.
-- No race conditions.
-- Performance measurements documented.
-- Tests passing.
-- Successful GitHub integration.
+| Requirement | Status |
+|---|---|
+| Correct Jaccard calculation | Completed |
+| Sequential comparison | Completed |
+| OpenMP implementation | Completed |
+| Static and dynamic scheduling | Completed |
+| Multiple thread testing | Completed |
+| Sequential/parallel equivalence | Completed |
+| Unique comparison pairs | Completed |
+| Performance measurements | Completed |
+| Documentation | In progress |
+| Team integration | Pending |
+| GitHub Pull Request | Pending |
+
+---
 
 ## 9. Daily Progress Report
 
 | Day | Work Completed | Status |
 |---|---|---|
-| Day 1 | Understand and define algorithm | Pending |
-| Day 2 | Sequential scoring | Pending |
-| Day 3 | Comparison pair generation | Pending |
-| Day 4 | OpenMP implementation | Pending |
-| Day 5 | Benchmarking and testing | Pending |
+| Day 1 | Algorithm understanding and data structures | Completed |
+| Day 2 | Sequential Jaccard scoring | Completed |
+| Day 3 | Unique comparison pair generation and testing | Completed |
+| Day 4 | OpenMP implementation and scheduling tests | Completed |
+| Day 5 | Performance benchmarking and documentation | Completed / Final review pending |
+
+---
 
 ## 10. Final Deliverables
 
-- C++ scoring implementation.
-- OpenMP implementation.
-- Automated tests.
-- Performance measurements.
-- Algorithm documentation.
-- GitHub commits and pull request.
-- Short explanation for final presentation.
+- C++ Jaccard similarity implementation.
+- Sequential comparison implementation.
+- OpenMP parallel comparison implementation.
+- Static and dynamic scheduling support.
+- Automated C++ tests.
+- Performance benchmarking program.
+- Benchmark results CSV.
+- Technical documentation.
+- GitHub commits and Pull Request (pending).

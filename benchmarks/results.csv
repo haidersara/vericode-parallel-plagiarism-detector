@@ -1,0 +1,5 @@
+Mode,Threads,Repetitions,Median_Time,Speedup,Efficiency
+Sequential,1,5,1.464484,1.000000,1.000000
+OpenMP,1,5,1.458439,1.004145,1.004145
+OpenMP,2,5,0.604752,2.421626,1.210813
+OpenMP,4,5,0.366230,3.998807,0.999702
